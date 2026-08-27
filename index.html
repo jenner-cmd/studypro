@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StudyPro IA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+
+  <div id="app">
+
+    <!-- ================= HEADER ================= -->
+    <header class="topbar">
+
+      <div class="brand">
+        <div class="brand-logo">📚</div>
+
+        <div>
+          <h1>StudyPro <span>IA</span></h1>
+          <p>Tu compañero de estudio</p>
+        </div>
+      </div>
+
+      <div class="header-stats">
+
+        <div class="stat">
+          <span>🔥</span>
+          <strong id="streakValue">1</strong>
+          <small>Racha</small>
+        </div>
+
+        <div class="stat">
+          <span>🪙</span>
+          <strong id="coinsValue">100</strong>
+          <small>Monedas</small>
+        </div>
+
+        <div class="stat">
+          <span>⭐</span>
+          <strong id="xpValue">0</strong>
+          <small>XP</small>
+        </div>
+
+      </div>
+
+      <button class="profile-button" id="openProfileBtn">
+        <div class="mini-avatar" id="headerAvatar">🧑‍🎓</div>
+        <span id="headerName">Estudiante</span>
+      </button>
+
+    </header>
+
+
+    <!-- ================= LAYOUT ================= -->
+
+    <div class="layout">
+
+      <!-- ================= SIDEBAR ================= -->
+
+      <aside class="sidebar">
+
+        <nav>
+
+          <button class="nav-item active" data-section="inicio">
+            <span>🏠</span>
+            <span>Inicio</span>
+          </button>
+
+          <button class="nav-item" data-section="materias">
+            <span>📚</span>
+            <span>Materias</span>
+          </button>
+
+          <button class="nav-item" data-section="tareas">
+            <span>📝</span>
+            <span>Tareas</span>
+          </button>
+
+          <button class="nav-item" data-section="notas">
+            <span>📒</span>
+            <span>Mis notas</span>
+          </button>
+
+          <button class="nav-item" data-section="tutor">
+            <span>🤖</span>
+            <span>Tutor IA</span>
+          </button>
+
+          <button class="nav-item" data-section="juegos">
+            <span>🎮</span>
+            <span>Juegos</span>
+          </button>
+
+          <button class="nav-item" data-section="perfil">
+            <span>👤</span>
+            <span>Mi perfil</span>
+          </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+          <div class="level-card">
+
+            <div class="level-top">
+              <span>Nivel</span>
+              <strong id="levelValue">1</strong>
+            </div>
+
+            <div class="xp-bar">
+              <div id="xpBar"></div>
+            </div>
+
+            <small>
+              <span id="xpCurrent">0</span> / 100 XP
+            </small>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+
+      <!-- ================= MAIN ================= -->
+
+      <main class="main-content">
+
+
+        <!-- ================= INICIO ================= -->
+
+        <section id="inicio" class="page active">
+
+          <div class="welcome-card">
+
+            <div>
+              <span class="welcome-tag">✨ ¡Bienvenido!</span>
+
+              <h2>
+                Hola, <span id="welcomeName">Estudiante</span> 👋
+              </h2>
+
+              <p>
+                ¿Listo para aprender algo nuevo hoy?
+              </p>
+
+              <button class="primary-button" data-go="tutor">
+                🤖 Hablar con el Tutor IA
+              </button>
+            </div>
+
+            <div class="welcome-illustration">
+              🧑‍🎓
+              <span>📚</span>
+              <span>✨</span>
+            </div>
+
+          </div>
+
+
+          <!-- RESUMEN -->
+
+          <div class="section-title">
+            <div>
+              <h2>Tu progreso</h2>
+              <p>Así va tu aventura de aprendizaje</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+
+            <div class="dashboard-card">
+              <div class="card-icon">⭐</div>
+              <div>
+                <small>Experiencia</small>
+                <strong id="dashboardXP">0 XP</strong>
+              </div>
+            </div>
+
+            <div class="dashboard-card">
+              <div class="card-icon">🔥</div>
+              <div>
+                <small>Racha actual</small>
+                <strong id="dashboardStreak">1 día</strong>
+              </div>
+            </div>
+
+            <div class="dashboard-card">
+              <div class="card-icon">🏆</div>
+              <div>
+                <small>Nivel</small>
+                <strong id="dashboardLevel">Nivel 1</strong>
+              </div>
+            </div>
+
+            <div class="dashboard-card">
+              <div class="card-icon">🪙</div>
+              <div>
+                <small>Monedas</small>
+                <strong id="dashboardCoins">100</strong>
+              </div>
+            </div>
+
+          </div>
+
+
+          <!-- ACCIONES -->
+
+          <div class="section-title">
+            <div>
+              <h2>¿Qué quieres hacer?</h2>
+              <p>Elige una actividad</p>
+            </div>
+          </div>
+
+          <div class="quick-grid">
+
+            <button class="quick-card" data-go="materias">
+              <span>📚</span>
+              <strong>Estudiar</strong>
+              <small>Repasa tus materias</small>
+            </button>
+
+            <button class="quick-card" data-go="tareas">
+              <span>📝</span>
+              <strong>Mis tareas</strong>
+              <small>Organiza tus pendientes</small>
+            </button>
+
+            <button class="quick-card" data-go="tutor">
+              <span>🤖</span>
+              <strong>Preguntar</strong>
+              <small>Habla con el tutor</small>
+            </button>
+
+            <button class="quick-card" data-go="juegos">
+              <span>🎮</span>
+              <strong>Jugar</strong>
+              <small>Aprende jugando</small>
+            </button>
+
+          </div>
+
+
+          <!-- ÁNIMO -->
+
+          <div class="mood-card">
+
+            <div>
+              <h3>¿Cómo te sientes hoy? 💭</h3>
+              <p>Cuéntale a StudyPro cómo estás.</p>
+            </div>
+
+            <div class="mood-options">
+
+              <button data-mood="feliz">😄</button>
+              <button data-mood="bien">🙂</button>
+              <button data-mood="normal">😐</button>
+              <button data-mood="cansado">😴</button>
+              <button data-mood="triste">😔</button>
+
+            </div>
+
+            <p id="moodMessage" class="mood-message"></p>
+
+          </div>
+
+        </section>
+
+
+        <!-- ================= MATERIAS ================= -->
+
+        <section id="materias" class="page">
+
+          <div class="page-heading">
+
+            <div>
+              <span class="heading-icon">📚</span>
+
+              <div>
+                <h2>Mis materias</h2>
+                <p>Aprende, practica y mejora.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div id="subjectsGrid" class="subjects-grid"></div>
+
+        </section>
+
+
+        <!-- ================= TAREAS ================= -->
+
+        <section id="tareas" class="page">
+
+          <div class="page-heading">
+
+            <div>
+              <span class="heading-icon">📝</span>
+
+              <div>
+                <h2>Mis tareas</h2>
+                <p>Organiza tus trabajos y pendientes.</p>
+              </div>
+            </div>
+
+            <button class="primary-button" id="addTaskBtn">
+              ➕ Nueva tarea
+            </button>
+
+          </div>
+
+          <div id="tasksList" class="tasks-list"></div>
+
+        </section>
+
+
+        <!-- ================= NOTAS ================= -->
+
+        <section id="notas" class="page">
+
+          <div class="page-heading">
+
+            <div>
+              <span class="heading-icon">📒</span>
+
+              <div>
+                <h2>Mis notas</h2>
+                <p>Guarda información importante para estudiar.</p>
+              </div>
+            </div>
+
+            <button class="primary-button" id="addNoteBtn">
+              ➕ Nueva nota
+            </button>
+
+          </div>
+
+          <div id="notesGrid" class="notes-grid"></div>
+
+        </section>
+
+
+        <!-- ================= TUTOR ================= -->
+
+        <section id="tutor" class="page">
+
+          <div class="tutor-container">
+
+            <div class="tutor-header">
+
+              <div class="tutor-avatar">
+                🤖
+              </div>
+
+              <div>
+                <h2>Tutor IA</h2>
+                <p>Pregunta lo que quieras sobre tus estudios.</p>
+              </div>
+
+            </div>
+
+
+            <div id="chatMessages" class="chat-messages">
+
+              <div class="message tutor-message">
+
+                <div class="message-avatar">🤖</div>
+
+                <div class="message-bubble">
+                  <strong>StudyPro IA</strong>
+
+                  <p>
+                    ¡Hola! 👋 Soy tu tutor de estudio.
+                    Puedes preguntarme sobre Matemática,
+                    Comunicación, Ciencia, Historia o Inglés.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="suggestions">
+
+              <button data-question="Explícame las fracciones">
+                📐 Explícame las fracciones
+              </button>
+
+              <button data-question="¿Qué es la célula?">
+                🔬 ¿Qué es la célula?
+              </button>
+
+              <button data-question="Ayúdame con inglés">
+                🇬🇧 Ayúdame con inglés
+              </button>
+
+              <button data-question="Hazme una pregunta">
+                🧠 Hazme una pregunta
+              </button>
+
+            </div>
+
+
+            <form id="chatForm" class="chat-input">
+
+              <input
+                id="chatInput"
+                type="text"
+                placeholder="Escribe tu pregunta..."
+                autocomplete="off"
+              >
+
+              <button type="submit">
+                ➤
+              </button>
+
+            </form>
+
+          </div>
+
+        </section>
+
+
+        <!-- ================= JUEGOS ================= -->
+
+        <section id="juegos" class="page">
+
+          <div class="page-heading">
+
+            <div>
+              <span class="heading-icon">🎮</span>
+
+              <div>
+                <h2>Aprende jugando</h2>
+                <p>Consigue XP mientras practicas.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="games-grid">
+
+            <button class="game-card" data-game="quiz">
+
+              <span>🧠</span>
+
+              <h3>Quiz rápido</h3>
+
+              <p>
+                Responde preguntas y gana XP.
+              </p>
+
+              <strong>+10 XP</strong>
+
+            </button>
+
+
+            <button class="game-card" data-game="memory">
+
+              <span>🃏</span>
+
+              <h3>Memoria</h3>
+
+              <p>
+                Pon a prueba tu memoria.
+              </p>
+
+              <strong>+15 XP</strong>
+
+            </button>
+
+
+            <button class="game-card" data-game="math">
+
+              <span>➗</span>
+
+              <h3>Reto matemático</h3>
+
+              <p>
+                Resuelve operaciones.
+              </p>
+
+              <strong>+20 XP</strong>
+
+            </button>
+
+          </div>
+
+          <div id="gameArea" class="game-area"></div>
+
+        </section>
+
+
+        <!-- ================= PERFIL ================= -->
+
+        <section id="perfil" class="page">
+
+          <div class="profile-page">
+
+            <div class="profile-cover"></div>
+
+            <div class="profile-main">
+
+              <div class="big-avatar" id="profileAvatar">
+                🧑‍🎓
+              </div>
+
+              <div class="profile-info">
+
+                <h2 id="profileName">Estudiante</h2>
+
+                <p id="profileDescription">
+                  ¡Aprendiendo cada día! 📚
+                </p>
+
+                <span class="level-badge">
+                  ⭐ Nivel <span id="profileLevel">1</span>
+                </span>
+
+              </div>
+
+              <button class="secondary-button" id="editProfileBtn">
+                ✏️ Editar perfil
+              </button>
+
+            </div>
+
+
+            <div class="profile-stats">
+
+              <div>
+                <strong id="profileXP">0</strong>
+                <span>XP</span>
+              </div>
+
+              <div>
+                <strong id="profileCoins">100</strong>
+                <span>Monedas</span>
+              </div>
+
+              <div>
+                <strong id="profileStreak">1</strong>
+                <span>Racha</span>
+              </div>
+
+            </div>
+
+
+            <!-- AVATAR -->
+
+            <div class="avatar-editor">
+
+              <div class="section-title">
+
+                <div>
+                  <h2>Personaliza tu avatar 🎨</h2>
+                  <p>Elige cómo quieres que se vea.</p>
+                </div>
+
+              </div>
+
+
+              <div class="avatar-preview" id="avatarPreview">
+                🧑‍🎓
+              </div>
+
+
+              <div class="avatar-options">
+
+                <div class="option-group">
+
+                  <h3>Personaje</h3>
+
+                  <button data-avatar="🧑‍🎓">🧑‍🎓</button>
+                  <button data-avatar="👩‍🎓">👩‍🎓</button>
+                  <button data-avatar="🧑‍💻">🧑‍💻</button>
+                  <button data-avatar="👩‍💻">👩‍💻</button>
+
+                </div>
+
+
+                <div class="option-group">
+
+                  <h3>Accesorios</h3>
+
+                  <button data-accessory="">🚫</button>
+                  <button data-accessory="🎧">🎧</button>
+                  <button data-accessory="👓">👓</button>
+                  <button data-accessory="🧢">🧢</button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </main>
+
+    </div>
+
+
+    <!-- ================= MODAL PERFIL ================= -->
+
+    <div id="profileModal" class="modal">
+
+      <div class="modal-content">
+
+        <button class="close-modal" data-close="profileModal">
+          ×
+        </button>
+
+        <h2>✏️ Editar perfil</h2>
+
+        <label>
+          Tu nombre
+          <input id="nameInput" type="text" maxlength="25">
+        </label>
+
+        <label>
+          Sobre ti
+          <textarea id="descriptionInput" maxlength="120"></textarea>
+        </label>
+
+        <button class="primary-button" id="saveProfileBtn">
+          💾 Guardar cambios
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= MODAL TAREA ================= -->
+
+    <div id="taskModal" class="modal">
+
+      <div class="modal-content">
+
+        <button class="close-modal" data-close="taskModal">
+          ×
+        </button>
+
+        <h2>📝 Nueva tarea</h2>
+
+        <label>
+          Tarea
+          <input id="taskTitleInput" type="text" placeholder="Ej. Resolver ejercicios">
+        </label>
+
+        <label>
+          Materia
+          <select id="taskSubjectInput">
+
+            <option>Matemática</option>
+            <option>Comunicación</option>
+            <option>Ciencia y Tecnología</option>
+            <option>Historia</option>
+            <option>Inglés</option>
+
+          </select>
+        </label>
+
+        <label>
+          Fecha
+          <input id="taskDateInput" type="date">
+        </label>
+
+        <button class="primary-button" id="saveTaskBtn">
+          ➕ Agregar tarea
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= MODAL NOTA ================= -->
+
+    <div id="noteModal" class="modal">
+
+      <div class="modal-content">
+
+        <button class="close-modal" data-close="noteModal">
+          ×
+        </button>
+
+        <h2>📒 Nueva nota</h2>
+
+        <label>
+          Título
+          <input id="noteTitleInput" type="text" placeholder="Título de la nota">
+        </label>
+
+        <label>
+          Contenido
+          <textarea
+            id="noteContentInput"
+            placeholder="Escribe aquí..."
+          ></textarea>
+        </label>
+
+        <button class="primary-button" id="saveNoteBtn">
+          💾 Guardar nota
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= TOAST ================= -->
+
+    <div id="toast" class="toast">
+      <span id="toastIcon">✨</span>
+      <span id="toastText">Listo</span>
+    </div>
+
+  </div>
+
+
+  <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
